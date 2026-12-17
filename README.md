@@ -1,56 +1,53 @@
-# Welcome to your Expo app 👋
+# Groceries Story — mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The shop as an iOS and Android app, built with React Native and Expo. It talks to the same API as
+the website ([backend](https://github.com/EvilIncubus/groceries_story),
+[web frontend](https://github.com/EvilIncubus/grocery-store-front-ent)).
 
-## Get started
+**In the app:**
+- the storefront, with aisles, search (English or Russian) and rescue deals
+- product pages with reviews, and favourites
+- recipes that fill the basket
+- the basket with a free-delivery bar
+- checkout with delivery slots, promo codes and simulated payment
+- orders that update their status by themselves
+- the emails page
+- English / Russian, and light / dark / system appearance
 
-1. Install dependencies
+Staff tools stay on the website.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # then press i (iOS simulator), a (Android emulator) or scan the QR code with Expo Go
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+By default the app uses the hosted API (`https://grocery-api.onrender.com/api`). To use a backend on
+your machine, start it with `CORS_ALLOWED_ORIGINS` including `http://localhost:8081` (web only) and run:
 
-### Other setup steps
+```bash
+EXPO_PUBLIC_API_URL=http://<your-computer-ip>:8080/api npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+On a phone, `localhost` is the phone itself, so use your computer's address on the Wi-Fi network.
 
-## Learn more
+## Checks
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run typecheck
+npm run lint
+npx expo-doctor
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Layout
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+src/app/            screens (Expo Router: every file is a route; (tabs) is the tab bar)
+src/api/            fetch client and react-query hooks
+src/components/     shared UI
+src/i18n/           English/Russian. ru.ts and catalog.ru.ts are copied from the web frontend;
+                    mobile.ru.ts holds phrases only the app uses
+src/lib/            auth, theme, storage, formatting
+src/types/          API types, copied from the web frontend
+```
