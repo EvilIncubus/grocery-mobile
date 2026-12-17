@@ -23,7 +23,7 @@ npm install
 npx expo start          # then press i (iOS simulator), a (Android emulator) or scan the QR code with Expo Go
 ```
 
-By default the app uses the hosted API (`https://grocery-api.onrender.com/api`). To use a backend on
+By default the app uses the hosted API (`https://grocery-api-w11v.onrender.com/api`). To use a backend on
 your machine, start it with `CORS_ALLOWED_ORIGINS` including `http://localhost:8081` (web only) and run:
 
 ```bash

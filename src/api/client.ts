@@ -2,7 +2,7 @@ import { tr, getLang } from "@/i18n";
 import { storage } from "@/lib/storage";
 
 /** The API. Set EXPO_PUBLIC_API_URL to use a local backend, e.g. http://192.168.1.20:8080/api */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://grocery-api.onrender.com/api").replace(/\/$/, "");
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://grocery-api-w11v.onrender.com/api").replace(/\/$/, "");
 
 let token: string | null = null;
 let onUnauthorized: () => void = () => {};
