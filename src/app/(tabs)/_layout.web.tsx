@@ -9,7 +9,9 @@ export default function Tabs_() {
   const { colors } = useTheme();
   const { data: cart } = useCart();
   const units = (cart?.items ?? []).reduce((n, i) => n + i.quantity, 0);
-  const icon = (name: IconName) => ({ color }: { color: unknown }) => <Icon name={name} size={22} color={String(color)} />;
+  const icon = (name: IconName) => function TabIcon({ color }: { color: unknown }) {
+    return <Icon name={name} size={22} color={String(color)} />;
+  };
   return (
     <Tabs
       screenOptions={{
