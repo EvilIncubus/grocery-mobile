@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
+import { SvgUri } from "react-native-svg";
 import type { ReactNode } from "react";
 import {
   ActivityIndicator,
@@ -133,7 +134,12 @@ export function ProductImage({ url, size, index = 0 }: { url?: string | null; si
   const { colors } = useTheme();
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.22, backgroundColor: colors.art[index % colors.art.length], overflow: "hidden" }}>
-      <Image source={assetUrl(url)} style={{ width: "100%", height: "100%" }} contentFit="contain" transition={150} />
+      {/* the catalog art is SVG, which expo-image does not draw on iOS; uploaded photos are not */}
+      {url?.toLowerCase().endsWith(".svg") ? (
+        <SvgUri uri={assetUrl(url) ?? null} width="100%" height="100%" />
+      ) : (
+        <Image source={assetUrl(url)} style={{ width: "100%", height: "100%" }} contentFit="contain" transition={150} />
+      )}
     </View>
   );
 }
