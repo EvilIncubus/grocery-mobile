@@ -51,3 +51,12 @@ src/i18n/           English/Russian. ru.ts and catalog.ru.ts are copied from the
 src/lib/            auth, theme, storage, formatting
 src/types/          API types, copied from the web frontend
 ```
+
+## Android release
+
+Push a tag (`git tag v1.0.1 && git push origin v1.0.1`). GitHub Actions builds a signed APK and attaches it to
+a release as `groceries-story.apk`. The website's "Get the app" page links to
+`releases/latest/download/groceries-story.apk`, so it always offers the newest one.
+
+The signing key lives in the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`.
+Keep a copy of the key somewhere safe: an APK signed with a different key can't update an installed app.
