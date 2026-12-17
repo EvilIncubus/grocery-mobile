@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
-import { errorText } from "@/api/client";
+import { errorText, needsConfirmation } from "@/api/client";
 import { Screen } from "@/components/Screen";
 import { Button, Field, Text } from "@/components/ui";
 import { t } from "@/i18n";
@@ -19,6 +19,10 @@ export default function Login() {
       if (router.canGoBack()) router.back();
       else router.replace("/");
     } catch (e) {
+      if (needsConfirmation(e)) {
+        router.replace({ pathname: "/verify", params: { email: email.trim() } });
+        return;
+      }
       Alert.alert(errorText(e, t("Login failed. Please try again.")));
     } finally {
       setBusy(false);

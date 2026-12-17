@@ -28,10 +28,17 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** the server's own words, before translation */
+    readonly original: string = message,
   ) {
     super(message);
   }
 }
+
+/** The server's message when an account must confirm its email before logging in. */
+export const EMAIL_NOT_CONFIRMED = "Please confirm your email first. We sent you a code.";
+
+export const needsConfirmation = (e: unknown) => e instanceof ApiError && e.status === 403 && e.original === EMAIL_NOT_CONFIRMED;
 
 /** Server messages built around a name or a number. */
 const PATTERNS: [RegExp, (m: RegExpMatchArray) => string][] = [
@@ -75,7 +82,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     } catch {
       // no JSON body
     }
-    throw new ApiError(response.status, translate(message));
+    throw new ApiError(response.status, translate(message), message);
   }
   if (response.status === 204) return undefined as T;
   const text = await response.text();

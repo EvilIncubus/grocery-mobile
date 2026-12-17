@@ -16,7 +16,11 @@ export default function Register() {
   const submit = async () => {
     setBusy(true);
     try {
-      await register({ ...f, email: f.email.trim() });
+      const user = await register({ ...f, email: f.email.trim() });
+      if (!user) {
+        router.replace({ pathname: "/verify", params: { email: f.email.trim() } });
+        return;
+      }
       if (router.canGoBack()) router.back();
       else router.replace("/");
     } catch (e) {

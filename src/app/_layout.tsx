@@ -30,6 +30,7 @@ function Navigator() {
         <Stack.Screen name="emails" options={{ title: t("Emails") }} />
         <Stack.Screen name="login" options={{ title: t("Log in"), presentation: "modal" }} />
         <Stack.Screen name="register" options={{ title: t("Create account"), presentation: "modal" }} />
+        <Stack.Screen name="verify" options={{ title: t("Confirmation code"), presentation: "modal" }} />
       </Stack>
     </ThemeProvider>
   );

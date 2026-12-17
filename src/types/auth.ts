@@ -12,8 +12,10 @@ export interface User {
 }
 
 export interface AuthResponse {
-  token: string;
+  /** null while the email still has to be confirmed with a code */
+  token: string | null;
   user: User;
+  verificationRequired?: boolean;
 }
 
 export interface LoginRequest {
