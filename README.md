@@ -1,8 +1,12 @@
 # Groceries Story — mobile app
 
-The shop as an iOS and Android app, built with React Native and Expo. It talks to the same API as
-the website ([backend](https://github.com/EvilIncubus/groceries_story),
-[web frontend](https://github.com/EvilIncubus/grocery-store-front-ent)).
+The Groceries Story shop as an iOS and Android app, built with React Native, Expo and TypeScript. It uses the same
+Spring Boot API as the [website](https://github.com/EvilIncubus/grocery-store-front-ent).
+
+**[Download the Android app](https://github.com/EvilIncubus/grocery-mobile/releases/latest)** ·
+**[Open the website](https://grocery-store-9s6.pages.dev)**
+
+The API runs on free hosting, so the first start can take up to a minute.
 
 **In the app:**
 - the storefront, with aisles, search (English or Russian) and rescue deals
